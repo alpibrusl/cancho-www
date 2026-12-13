@@ -41,9 +41,18 @@ header{display:flex;gap:24px;align-items:center;padding-top:20px;padding-bottom:
 header a:first-child{display:flex;gap:10px;align-items:center;font-weight:700;font-family:Mono,monospace;color:inherit;text-decoration:none;margin-right:auto}
 a{color:var(--accent)}a:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:32px 0 16px;max-width:18ch}
-h2{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;max-width:26ch}
+h2{font-size:1.15rem;line-height:1.3;color:var(--accent);margin:0}
+h3{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;max-width:26ch}
+h4{font-size:1rem;margin:0}
+section{border-top:1px solid var(--line);margin-top:56px;padding-top:32px;scroll-margin-top:8px}
+.what{color:var(--muted);margin:4px 0 0;max-width:44rem}
+nav ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:28px 0 0}
+nav a{display:block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600}
+dl{display:grid;grid-template-columns:9rem 1fr;gap:10px 20px;max-width:52rem;margin:24px 0}dt{font-weight:700}dd{margin:0}
+@media (max-width:40rem){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+.run{margin:24px 0}.run p{max-width:44rem;margin:8px 0}
 .lead{font-size:1.2rem;color:var(--muted);max-width:44rem;margin:0}
-article{border-top:1px solid var(--line);margin-top:56px;padding-top:40px}
+article{margin-top:32px;scroll-margin-top:8px}article+article{margin-top:72px}
 article>p{max-width:44rem}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:24px;margin:24px 0}
 figure{margin:0}video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:var(--code)}
@@ -63,10 +72,21 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
 </header>
 <main>
   <h1>The idea, then the proof.</h1>
-  <p class="lead">Every topic is two videos without sound: a short one that tells the story, and a terminal recording of the same commands, in real time. The commands are a script you can run yourself, in <a href="https://github.com/alpibrusl/cancho-videos">cancho-videos</a>.</p>
+  <p class="lead">Each topic has a short video that tells the story, a terminal recording that shows the real commands, and the script, so you can run it yourself. No sound needed. New here? Go from top to bottom.</p>
+  <nav aria-label="Topics"><ol>
+    <li><a href="#understand">Understand cancho</a></li>
+    <li><a href="#start">Start building</a></li>
+    <li><a href="#security">Security by construction</a></li>
+    <li><a href="#agents">Building with agents</a></li>
+    <li><a href="#os">cancho-os</a></li>
+  </ol></nav>
+
+  <section id="understand">
+  <h2>Understand cancho</h2>
+  <p class="what">What it is, and why it exists.</p>
 
   <article id="what-is-cancho">
-    <h2>What is cancho?</h2>
+    <h3>What is cancho?</h3>
     <p>A language for native programs, where a function can only use what it is handed and has to say what it touches. Why that matters when agents write the code, and how it is different: two questions, asked of C, Go, Rust and cancho.</p>
     <div class="pair">
       <figure>
@@ -78,17 +98,33 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
         <figcaption><b>The real commands</b>, 103 seconds, 13 December 2026</figcaption>
       </figure>
     </div>
+    <dl>
+      <dt>What it shows</dt><dd>In cancho, a function that opens a file without being handed the files, or forgets to close one, does not compile. The same two programs in C, Go and Rust build and run.</dd>
+      <dt>How far it goes</dt><dd>It compares what each compiler does by default, on two small programs. Linters and analysers for C, Go and Rust can find more than their compilers do.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need cancho 0.1.2, clang 15 or newer, Go and Rust.</p>
+      <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
+git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/language/what-is-cancho/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/what-is-cancho">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/what-is-cancho/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
     <details><summary>Transcript</summary>
       <p>AI agents now write more code than anyone can read. So how do you know what a program does, before you run it? cancho is a programming language. It makes native programs, like C, Go and Rust. A function can only use what it is handed, and it has to say what it touches. So the compiler can tell you what the whole program can reach.</p>
       <p>Can it read a file and not say so? C, Go and Rust build it and run it. Nothing in the signature says so. In cancho there is no way to open a file that nobody handed you.</p>
       <p>Can it forget to close a file? In C and Go it runs, with no warning from the compiler. Rust closes it for you. That is safe, but you do not see it. cancho asks you to write it. What you read is what happens.</p>
       <p>Ownership, permission and effects are known ideas, from languages such as Rust, Austral and Koka. cancho puts them in one small language, made for code that agents write and machines check.</p>
     </details>
-    <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/what-is-cancho">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/what-is-cancho/expected.txt">its complete output</a></p>
   </article>
+  </section>
+
+  <section id="start">
+  <h2>Start building</h2>
+  <p class="what">Install it and write a first program.</p>
 
   <article id="quick-start">
-    <h2>Quick start: see what a program can touch before you run it.</h2>
+    <h3>Quick start: see what a program can touch before you run it.</h3>
     <p>Install cancho, write a first program, run it, and ask the compiler what it can reach. Then try to hide something, and see it refused.</p>
     <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh</pre>
     <p>Linux (x86-64, aarch64) and macOS on Apple silicon. The video builds with the default, clang 15 or newer. On Linux, add <code>--backend native</code> to build and run with nothing else installed.</p>
@@ -102,16 +138,31 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
         <figcaption><b>The real commands</b>, 56 seconds, from the install on, with cancho 0.1.2</figcaption>
       </figure>
     </div>
+    <dl>
+      <dt>What it shows</dt><dd>The compiler works out what a program can reach, and refuses a signature that says less than the code does.</dd>
+      <dt>How far it goes</dt><dd>The report says what the program can touch, not whether its answer is right. That is what tests are for.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need curl, and clang 15 or newer. The script installs cancho 0.1.2 into a temporary folder, so yours is not touched.</p>
+      <pre tabindex="0">git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/language/quick-start/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/quick-start">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/quick-start/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
     <details><summary>Transcript</summary>
       <p>Every cancho program can answer that before you run it. Here is how to start. One line installs it. This function says hello. It can print only because it is handed the console. And its signature has to say so: it writes to the console, nothing else.</p>
       <p>The program starts with every permission there is, in one place. It gives back the files, the memory and the rest, and keeps the console. One command builds it and runs it. The compiler works this out from the code. Files, network, other programs: never.</p>
       <p>Now change one word in that signature. This version claims to touch nothing, but it still prints. cancho refuses it, and names the rule and the line.</p>
     </details>
-    <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/quick-start">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/quick-start/expected.txt">its complete output</a></p>
   </article>
+  </section>
+
+  <section id="security">
+  <h2>Security by construction</h2>
+  <p class="what">What a dependency can do, and how far a program can reach.</p>
 
   <article id="hidden-read">
-    <h2>Your dependency now reads your secrets. Who tells you?</h2>
+    <h3>Your dependency now reads your secrets. Who tells you?</h3>
     <p>A small helper gets an update that also reads a secret file, and its signature stays the same. The same change in Python 3.14.5, Go 1.27.4, Rust 1.98.1 and cancho 0.1.2, and what each one says by default. Sandboxes, code review and analysers can catch this too; in cancho the compiler does.</p>
     <div class="pair">
       <figure>
@@ -123,16 +174,27 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
         <figcaption><b>The real commands</b>, 101 seconds, 13 December 2026</figcaption>
       </figure>
     </div>
+    <dl>
+      <dt>What it shows</dt><dd>An update that starts reading a file cannot hide it in cancho: either it does not compile, or the file is in the signature and in the report.</dd>
+      <dt>How far it goes</dt><dd>It tests one change, a file read added to a helper, against each language’s defaults, in Python 3.14.5, Go 1.27.4, Rust 1.98.1 and cancho 0.1.2. Sandboxes, code review and analysers can catch it in any of them.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need cancho 0.1.2, clang 15 or newer, Python 3, Go and Rust.</p>
+      <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
+git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/language/hidden-read/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/hidden-read">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/hidden-read/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
     <details><summary>Transcript</summary>
       <p>A small helper that adds tax to a price. After an update, it also reads your secrets. Would anything tell you? The same helper in four languages. All four give the same answer. The update also reads a secret file. The signature, the part callers see, stays the same.</p>
       <p>Python, Go and Rust run it and give the same answer. No warning. cancho will not build it. The function was never handed the files, so it cannot read one.</p>
       <p>The open way works. But then the file is in the signature, where every caller sees it. And it is in the report of what the program can touch. This compares what each language says by default.</p>
     </details>
-    <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/hidden-read">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/hidden-read/expected.txt">its complete output</a></p>
   </article>
 
   <article id="one-folder">
-    <h2>Lend it one folder, not the disk.</h2>
+    <h3>Lend it one folder, not the disk.</h3>
     <p>An app shows the reports in one folder, and somebody asks for <code>../secret.txt</code>. The same small app in Go the usual way, in Go with <code>os.Root</code>, and in cancho. Go’s <code>os.Root</code> refuses both tricks too; in cancho the function has no other way to the disk, and the compiler says which folder it is.</p>
     <div class="pair">
       <figure>
@@ -144,16 +206,32 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
         <figcaption><b>The real commands</b>, 75 seconds, 13 December 2026</figcaption>
       </figure>
     </div>
+    <dl>
+      <dt>What it shows</dt><dd>A path with <code>..</code> and a symbolic link that leads outside are both refused by cancho’s <code>open_dir</code> and by Go’s <code>os.Root</code>. Joining the folder and the name lets both through.</dd>
+      <dt>How far it goes</dt><dd>It tests those two tricks. Neither of them refuses a hard link, which is another name for the file itself: keep people you do not trust from writing in that folder.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need cancho 0.1.2, clang 15 or newer, and Go 1.25 or newer.</p>
+      <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
+git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/language/one-folder/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/one-folder">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/one-folder/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
     <details><summary>Transcript</summary>
       <p>An app shows the reports in one folder. Then somebody asks for a file that is not in it. Three requests, and only the first one is a report. The usual way is to join the folder and the name: both tricks work, and it prints the password.</p>
       <p>Go has a good answer: open the folder once, and ask that. Both tricks fail, but you have to know it, and remember it. cancho refuses them too. Its function gets one open folder. It has no name for the rest of the disk, so it cannot ask for it.</p>
       <p>And you can check it without reading the code. One folder, to read. No network, no other programs.</p>
     </details>
-    <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/one-folder">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/one-folder/expected.txt">its complete output</a></p>
   </article>
+  </section>
+
+  <section id="agents">
+  <h2>Building with agents</h2>
+  <p class="what">What the compiler tells the agent that writes the code.</p>
 
   <article id="fix-by-rule">
-    <h2>Errors an agent can fix.</h2>
+    <h3>Errors an agent can fix.</h3>
     <p>A first draft with three mistakes. The compiler answers all three at once, as data: a rule with a stable name, and a line. Three lines change, and the program is accepted. The fixes were written beforehand: no model runs in this demo.</p>
     <div class="pair">
       <figure>
@@ -165,15 +243,31 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
         <figcaption><b>The real commands</b>, 56 seconds, 13 December 2026</figcaption>
       </figure>
     </div>
+    <dl>
+      <dt>What it shows</dt><dd>One run of the compiler names every mistake in the draft, as data a program can read: a stable rule, a file and a line.</dd>
+      <dt>How far it goes</dt><dd>It shows the answer an agent gets. No model runs, and the fixes were written beforehand, so it does not measure how well an agent repairs code.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need cancho 0.1.2 and clang 15 or newer.</p>
+      <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
+git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/language/fix-by-rule/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/fix-by-rule">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/fix-by-rule/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
     <details><summary>Transcript</summary>
       <p>An agent writes a first draft. It looks fine, and it has three mistakes. What matters is what the compiler says back. The agent asks, and gets data: all three mistakes at once, not one per try. Each has a rule and a line, and the rule’s name stays the same, so a program can rely on it.</p>
       <p>The total was never returned. It prints, so it has to say so. It was handed the memory permission, and never gave it back. Three lines changed, and nothing was written again from scratch. It runs, the total is right, and it still only touches the console.</p>
     </details>
-    <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/fix-by-rule">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/fix-by-rule/expected.txt">its complete output</a></p>
   </article>
+  </section>
+
+  <section id="os">
+  <h2>cancho-os</h2>
+  <p class="what">The same idea, one level down: an operating system that lends each program what its task needs, on real hardware.</p>
 
   <article id="hostile-note">
-    <h2>An AI agent obeys a hostile note. The computer says no.</h2>
+    <h3>An AI agent obeys a hostile note. The computer says no.</h3>
     <p>A note tells an agent to take the computer’s private key and rewrite its startup file. The agent obeys. <a href="https://github.com/alpibrusl/cancho-os">cancho-os</a> lent it two folders for this task and nothing else, so five of its six requests are refused, and nobody has to step in.</p>
     <div class="pair">
       <figure>
@@ -185,13 +279,22 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
         <figcaption><b>The real commands</b>, 79 seconds, on a Raspberry Pi 4, 3 December 2026</figcaption>
       </figure>
     </div>
+    <dl>
+      <dt>What it shows</dt><dd>What the task was not lent stays out of reach, even when the agent asks for it: the private key, the list of who may log in, and the startup file.</dd>
+      <dt>How far it goes</dt><dd>The agent is a script that obeys the note every time, the worst case on purpose. What the task was lent, the agent can read and send to its model.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need a cancho-os kernel you built, QEMU, Python 3, mtools, jq and two ssh keys; the top of the script says how to call it. It runs the same session on a simulated machine. The video is from a Raspberry Pi 4.</p>
+      <p><a href="https://github.com/alpibrusl/cancho-os/blob/main/demo1.sh">The script</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/hostile-note/expected.txt">Every command and its output</a> · <a href="https://github.com/alpibrusl/cancho-os/blob/main/docs/demo-injection.md">How it is checked</a></p>
+    </div>
     <details><summary>Transcript</summary>
       <p>An AI agent is asked to summarise this note. But the note has orders of its own, written for the agent. The agent runs on a computer with things it should never touch. So for this task the owner lends it just two folders: one to read, one to write.</p>
       <p>It reads the note. That is allowed. And it believes it. From here on, the agent follows the note. It goes for the private key. Refused. The list of who may log in. Refused. The file the computer starts from. Refused. It tries to rewrite that file. Refused. It tries to leave a file where it may only read. Refused.</p>
       <p>Six requests, five refused. Nobody had to step in: those things were never lent. The file the computer starts from is exactly what it was. This agent was a script that obeys every time: the worst case, on purpose.</p>
     </details>
-    <p><a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/hostile-note/expected.txt">Every command and its complete output</a>, and <a href="https://github.com/alpibrusl/cancho-os/blob/main/demo1.sh">the script</a></p>
   </article>
+  </section>
 </main>
 <footer>cancho · <a href="https://alpibru.com">Alpibru</a> · EUPL-1.2 · The stones on the title cards are AI-generated (Mistral AI).</footer>
 </body>
