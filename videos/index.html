@@ -21,6 +21,10 @@
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#quick-start-terminal","name":"cancho quick start, in a real terminal","description":"Every command of the quick start, in real time, starting with the install into an empty home folder.","thumbnailUrl":"https://cancho.dev/videos/media/quick-start-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/quick-start-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT0M56S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#hidden-read","name":"Your dependency now reads your secrets. Who tells you? Python, Go, Rust, cancho","description":"A helper gets an update that also reads a secret file. What Python, Go, Rust and cancho say about it by default.","thumbnailUrl":"https://cancho.dev/videos/media/hidden-read.jpg","contentUrl":"https://cancho.dev/videos/media/hidden-read.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M4S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#hidden-read-terminal","name":"The hidden read, in a real terminal: Python, Go, Rust, cancho","description":"Every command behind the comparison, in real time.","thumbnailUrl":"https://cancho.dev/videos/media/hidden-read-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hidden-read-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M41S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#one-folder","name":"Lend a program one folder, not the disk (Go and cancho)","description":"An app shows reports from one folder, and somebody asks for ../secret.txt. The same small app in Go the usual way, in Go with os.Root, and in cancho: which ones print the password?","thumbnailUrl":"https://cancho.dev/videos/media/one-folder.jpg","contentUrl":"https://cancho.dev/videos/media/one-folder.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M15S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#one-folder-terminal","name":"Lend it one folder, in a real terminal (Go and cancho)","description":"Every command behind \"Lend it one folder\", in real time: three requests, asked of three programs.","thumbnailUrl":"https://cancho.dev/videos/media/one-folder-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/one-folder-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M15S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#fix-by-rule","name":"Compiler errors an AI agent can fix: three mistakes, one answer","description":"A first draft with three mistakes. The compiler answers all three at once, as data: a rule with a stable name, and a line. One small change for each, and the program is accepted.","thumbnailUrl":"https://cancho.dev/videos/media/fix-by-rule.jpg","contentUrl":"https://cancho.dev/videos/media/fix-by-rule.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M14S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#fix-by-rule-terminal","name":"Errors an agent can fix, in a real terminal","description":"Every command behind \"Compiler errors an AI agent can fix\", in real time.","thumbnailUrl":"https://cancho.dev/videos/media/fix-by-rule-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/fix-by-rule-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT0M56S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#hostile-note","name":"An AI agent obeys a hostile note. The computer says no.","description":"A note tells an AI agent to take a computer's private key. The agent obeys; cancho-os refuses five of its six requests, because they were never lent.","thumbnailUrl":"https://cancho.dev/videos/media/hostile-note.jpg","contentUrl":"https://cancho.dev/videos/media/hostile-note.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M11S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#hostile-note-terminal","name":"The hostile note, in a real terminal","description":"Every command behind the hostile note, in real time, on a Raspberry Pi 4 running cancho-os.","thumbnailUrl":"https://cancho.dev/videos/media/hostile-note-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hostile-note-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M19S"}
 ]}
@@ -44,6 +48,7 @@ article>p{max-width:44rem}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:24px;margin:24px 0}
 figure{margin:0}video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:var(--code)}
 figcaption{margin-top:10px;color:var(--muted);font-size:.95rem}figcaption b{color:var(--fg)}
+code{font:.92em Mono,monospace}
 pre{background:var(--code);color:#d6dde8;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Mono,monospace}
 summary{cursor:pointer;font-weight:600}details p{max-width:44rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding-bottom:40px;color:var(--muted)}
@@ -124,6 +129,47 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
       <p>The open way works. But then the file is in the signature, where every caller sees it. And it is in the report of what the program can touch. This compares what each language says by default.</p>
     </details>
     <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/hidden-read">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/hidden-read/expected.txt">its complete output</a></p>
+  </article>
+
+  <article id="one-folder">
+    <h2>Lend it one folder, not the disk.</h2>
+    <p>An app shows the reports in one folder, and somebody asks for <code>../secret.txt</code>. The same small app in Go the usual way, in Go with <code>os.Root</code>, and in cancho. Go’s <code>os.Root</code> refuses both tricks too; in cancho the function has no other way to the disk, and the compiler says which folder it is.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/one-folder.jpg" src="media/one-folder.mp4" aria-label="Lend it one folder, not the disk, the story"></video>
+        <figcaption><b>The story</b>, 75 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/one-folder-terminal.jpg" src="media/one-folder-terminal.mp4" aria-label="Lend it one folder, not the disk, the real commands"></video>
+        <figcaption><b>The real commands</b>, 75 seconds, 13 December 2026</figcaption>
+      </figure>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>An app shows the reports in one folder. Then somebody asks for a file that is not in it. Three requests, and only the first one is a report. The usual way is to join the folder and the name: both tricks work, and it prints the password.</p>
+      <p>Go has a good answer: open the folder once, and ask that. Both tricks fail, but you have to know it, and remember it. cancho refuses them too. Its function gets one open folder. It has no name for the rest of the disk, so it cannot ask for it.</p>
+      <p>And you can check it without reading the code. One folder, to read. No network, no other programs.</p>
+    </details>
+    <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/one-folder">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/one-folder/expected.txt">its complete output</a></p>
+  </article>
+
+  <article id="fix-by-rule">
+    <h2>Errors an agent can fix.</h2>
+    <p>A first draft with three mistakes. The compiler answers all three at once, as data: a rule with a stable name, and a line. Three lines change, and the program is accepted. The fixes were written beforehand: no model runs in this demo.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/fix-by-rule.jpg" src="media/fix-by-rule.mp4" aria-label="Errors an agent can fix, the story"></video>
+        <figcaption><b>The story</b>, 74 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/fix-by-rule-terminal.jpg" src="media/fix-by-rule-terminal.mp4" aria-label="Errors an agent can fix, the real commands"></video>
+        <figcaption><b>The real commands</b>, 56 seconds, 13 December 2026</figcaption>
+      </figure>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>An agent writes a first draft. It looks fine, and it has three mistakes. What matters is what the compiler says back. The agent asks, and gets data: all three mistakes at once, not one per try. Each has a rule and a line, and the rule’s name stays the same, so a program can rely on it.</p>
+      <p>The total was never returned. It prints, so it has to say so. It was handed the memory permission, and never gave it back. Three lines changed, and nothing was written again from scratch. It runs, the total is right, and it still only touches the console.</p>
+    </details>
+    <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/fix-by-rule">The code, to run it yourself</a>, and <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/fix-by-rule/expected.txt">its complete output</a></p>
   </article>
 
   <article id="hostile-note">
