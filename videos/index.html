@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
     <h2>Quick start: see what a program can touch before you run it.</h2>
     <p>Install cancho, write a first program, run it, and ask the compiler what it can reach. Then try to hide something, and see it refused.</p>
     <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh</pre>
-    <p>Linux (x86-64, aarch64) and macOS on Apple silicon. Building a program needs clang 15 or newer.</p>
+    <p>Linux (x86-64, aarch64) and macOS on Apple silicon. The video builds with the default, clang 15 or newer. On Linux, add <code>--backend native</code> to build and run with nothing else installed.</p>
     <div class="pair">
       <figure>
         <video controls playsinline muted preload="none" poster="media/quick-start.jpg" src="media/quick-start.mp4" aria-label="Quick start, the story"></video>
