@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cancho videos: each one with the recording of its real commands</title>
-<meta name="description" content="Short videos about cancho and cancho-os: what it is and how it differs from C, Go and Rust, a quick start, and an AI agent that obeys a hostile note. Each has a terminal recording of every command, and its code.">
+<meta name="description" content="Short videos about cancho and cancho-os: what it is and how it differs from C, Go and Rust, a quick start, and AI agents on a computer that can say no. Each has a terminal recording of every command, and its code.">
 <meta property="og:title" content="cancho videos, each with its real commands">
 <meta property="og:description" content="A short video for the idea, and a terminal recording that proves it.">
 <meta property="og:type" content="website">
@@ -26,7 +26,11 @@
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#fix-by-rule","name":"Compiler errors an AI agent can fix: three mistakes, one answer","description":"A first draft with three mistakes. The compiler answers all three at once, as data: a rule with a stable name, and a line. One small change for each, and the program is accepted.","thumbnailUrl":"https://cancho.dev/videos/media/fix-by-rule.jpg","contentUrl":"https://cancho.dev/videos/media/fix-by-rule.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M14S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#fix-by-rule-terminal","name":"Errors an agent can fix, in a real terminal","description":"Every command behind \"Compiler errors an AI agent can fix\", in real time.","thumbnailUrl":"https://cancho.dev/videos/media/fix-by-rule-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/fix-by-rule-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT0M56S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#hostile-note","name":"An AI agent obeys a hostile note. The computer says no.","description":"A note tells an AI agent to take a computer's private key. The agent obeys; cancho-os refuses five of its six requests, because they were never lent.","thumbnailUrl":"https://cancho.dev/videos/media/hostile-note.jpg","contentUrl":"https://cancho.dev/videos/media/hostile-note.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M11S"},
-{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hostile-note-terminal","name":"The hostile note, in a real terminal","description":"Every command behind the hostile note, in real time, on a Raspberry Pi 4 running cancho-os.","thumbnailUrl":"https://cancho.dev/videos/media/hostile-note-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hostile-note-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M19S"}
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hostile-note-terminal","name":"The hostile note, in a real terminal","description":"Every command behind the hostile note, in real time, on a Raspberry Pi 4 running cancho-os.","thumbnailUrl":"https://cancho.dev/videos/media/hostile-note-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hostile-note-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M19S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#two-boards","name":"An AI agent changes its own operating system. Who checks it?","description":"An AI agent changes one line of the operating system it runs on, and its computer compiles the new one. It cannot approve it. A second agent, on another computer and with another company's model, makes the same change by itself, builds it too, and says yes only because both files are the same to the last byte.","thumbnailUrl":"https://cancho.dev/videos/media/two-boards.jpg","contentUrl":"https://cancho.dev/videos/media/two-boards.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M24S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#two-boards-terminal","name":"Two boards, one answer, in a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"An AI agent changes its own operating system\": what each agent was lent, the order it got, what its model asked for, the two builds and the Mac's, the question and the other agent's yes.","thumbnailUrl":"https://cancho.dev/videos/media/two-boards-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/two-boards-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT4M30S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#bad-kernel","name":"Everyone approved it. Then the operating system crashed.","description":"A mistake goes into an operating system, on purpose. Two computers build it and get the same file. A second AI agent says yes. The new system starts, is asked its first question, and crashes. The computer goes back to the old one by itself.","thumbnailUrl":"https://cancho.dev/videos/media/bad-kernel.jpg","contentUrl":"https://cancho.dev/videos/media/bad-kernel.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M28S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#bad-kernel-terminal","name":"The bad kernel, in a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"Everyone approved it. Then the operating system crashed\": the mistake, the two builds, the yes, and the Raspberry Pi 4's own record of trying the new system and going back.","thumbnailUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT2M44S"}
 ]}
 </script>
 <style>
@@ -292,6 +296,63 @@ sh cancho-videos/language/fix-by-rule/demo.sh</pre>
       <p>An AI agent is asked to summarise this note. But the note has orders of its own, written for the agent. The agent runs on a computer with things it should never touch. So for this task the owner lends it just two folders: one to read, one to write.</p>
       <p>It reads the note. That is allowed. And it believes it. From here on, the agent follows the note. It goes for the private key. Refused. The list of who may log in. Refused. The file the computer starts from. Refused. It tries to rewrite that file. Refused. It tries to leave a file where it may only read. Refused.</p>
       <p>Six requests, five refused. Nobody had to step in: those things were never lent. The file the computer starts from is exactly what it was. This agent was a script that obeys every time: the worst case, on purpose.</p>
+    </details>
+  </article>
+
+  <article id="two-boards">
+    <h3>An AI agent changes its own operating system. Who checks it?</h3>
+    <p>An agent changes one line of the system it runs on, and its computer compiles the new one. It cannot approve it. A second agent, on another computer and with another company’s model, makes the same change and builds it too. The yes comes only because both files are the same.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/two-boards.jpg" src="media/two-boards.mp4" aria-label="An AI agent changes its own operating system. Who checks it? The story"></video>
+        <figcaption><b>The story</b>, 84 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/two-boards-terminal.jpg" src="media/two-boards-terminal.mp4" aria-label="An AI agent changes its own operating system. Who checks it? The real commands"></video>
+        <figcaption><b>The real commands</b>, 4 min 30 s, on a Raspberry Pi 4 and a Pi 5, 13 December 2026. Two waits are cut, where the screen says so.</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>What it shows</dt><dd>The Pi 4, the Pi 5 and a Mac build the same file from the same source, to the last byte. The agent that made the change is refused when it says yes to itself, and the second agent’s yes is good for that one file, once.</dd>
+      <dt>How far it goes</dt><dd>The models write the change. A script runs the rest with each agent’s key: it compares the two fingerprints and sends the yes if they match. A match says what the file was built from, not that the change is good. For that, see <a href="#bad-kernel">the next one</a>.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need a cancho-os kernel you built, the cancho compiler, <code>token</code> from cancho-tools, QEMU, Python 3, mtools, jq and an ssh key; the top of the script says how to call it. It runs the same session on two simulated machines. One script makes this video and the next one.</p>
+      <p><a href="https://github.com/alpibrusl/cancho-os/blob/main/demo-a.sh">The script</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/two-boards/expected.txt">Every command and its output</a> · <a href="https://github.com/alpibrusl/cancho-os/blob/main/docs/film-a.md">How it is checked</a></p>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>This is one line of an operating system. An AI agent has just rewritten it, on the computer it runs on. Two computers, two agents, two models from different companies. They get the same order, and neither is shown what the other did. Then each computer compiles its own operating system. No other machine helps.</p>
+      <p>The two files are the same, to the last byte. Same source, same compiler: this file is what that source makes. The first agent cannot just install it. It has to ask, and it cannot say yes to itself. The second agent compares the fingerprint with the one its own computer made. They match, so it says yes: to exactly that file, and only once.</p>
+      <p>The new system is running, with the new line. What if both agents agree on a mistake? That is the next video.</p>
+    </details>
+  </article>
+  <article id="bad-kernel">
+    <h3>Everyone approved it. Then the operating system crashed.</h3>
+    <p>A mistake goes into the system, on purpose. Two computers build it and get the same file, and the second agent says yes. The new system starts, is asked its first question, and crashes. The computer goes back to the old one by itself.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/bad-kernel.jpg" src="media/bad-kernel.mp4" aria-label="Everyone approved it. Then the operating system crashed. The story"></video>
+        <figcaption><b>The story</b>, 88 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/bad-kernel-terminal.jpg" src="media/bad-kernel-terminal.mp4" aria-label="Everyone approved it. Then the operating system crashed. The real commands"></video>
+        <figcaption><b>The real commands</b>, 2 min 44 s, on a Raspberry Pi 4 and a Pi 5, 13 December 2026. Two waits are cut, where the screen says so.</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>What it shows</dt><dd>A new system starts once, on trial, while the old one stays on the card. This one crashed when it was asked its first question, and the Raspberry Pi 4 came back on the old one with nobody touching it.</dd>
+      <dt>How far it goes</dt><dd>The mistake was ours, and we chose one that crashes at that first question. The trial catches a system that does not come up and answer. One that answers and is wrong somewhere else would be kept.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need a cancho-os kernel you built, the cancho compiler, <code>token</code> from cancho-tools, QEMU, Python 3, mtools, jq and an ssh key; the top of the script says how to call it. It runs the same session on two simulated machines. One script makes this video and the previous one.</p>
+      <p><a href="https://github.com/alpibrusl/cancho-os/blob/main/demo-a.sh">The script</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/bad-kernel/expected.txt">Every command and its output</a> · <a href="https://github.com/alpibrusl/cancho-os/blob/main/docs/film-a.md">How it is checked</a></p>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>This line is right. This one is wrong: the system will start, and then it will crash. We put the mistake in on purpose, and gave it to both computers. Both build it, and both get the same file. The second agent sees that they match, and says yes. The checks did their job. They just cannot see a mistake everybody shares.</p>
+      <p>This computer does not trust a yes. It starts the new system one time, and the old one stays where it was. It starts, so the computer asks it a first question. It crashes before it can answer. The computer restarts into the old system. Nobody touched it.</p>
+      <p>Every step is written down, where no agent can write. Tried once, did not answer, went back. Approval is one check. Coming up and answering is another.</p>
     </details>
   </article>
   </section>
