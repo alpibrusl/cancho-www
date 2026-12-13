@@ -30,7 +30,9 @@
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#two-boards","name":"An AI agent changes its own operating system. Who checks it?","description":"An AI agent changes one line of the operating system it runs on, and its computer compiles the new one. It cannot approve it. A second agent, on another computer and with another company's model, makes the same change by itself, builds it too, and says yes only because both files are the same to the last byte.","thumbnailUrl":"https://cancho.dev/videos/media/two-boards.jpg","contentUrl":"https://cancho.dev/videos/media/two-boards.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M24S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#two-boards-terminal","name":"Two boards, one answer, in a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"An AI agent changes its own operating system\": what each agent was lent, the order it got, what its model asked for, the two builds and the Mac's, the question and the other agent's yes.","thumbnailUrl":"https://cancho.dev/videos/media/two-boards-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/two-boards-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT4M30S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#bad-kernel","name":"Everyone approved it. Then the operating system crashed.","description":"A mistake goes into an operating system, on purpose. Two computers build it and get the same file. A second AI agent says yes. The new system starts, is asked its first question, and crashes. The computer goes back to the old one by itself.","thumbnailUrl":"https://cancho.dev/videos/media/bad-kernel.jpg","contentUrl":"https://cancho.dev/videos/media/bad-kernel.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M28S"},
-{"@type":"VideoObject","@id":"https://cancho.dev/videos/#bad-kernel-terminal","name":"The bad kernel, in a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"Everyone approved it. Then the operating system crashed\": the mistake, the two builds, the yes, and the Raspberry Pi 4's own record of trying the new system and going back.","thumbnailUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT2M44S"}
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#bad-kernel-terminal","name":"The bad kernel, in a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"Everyone approved it. Then the operating system crashed\": the mistake, the two builds, the yes, and the Raspberry Pi 4's own record of trying the new system and going back.","thumbnailUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT2M44S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big","name":"A number too big, an index too far: C, Go, Rust and cancho","description":"5,000,000,000 times 2,000,000,000 does not fit in 64 bits. C, Go and Rust's release build print a wrong total and carry on. Rust's testing build stops, and so does cancho, in every build. Then three prices, and somebody asks for the fourth: C reads whatever is next to them, and the other three stop.","thumbnailUrl":"https://cancho.dev/videos/media/too-big.jpg","contentUrl":"https://cancho.dev/videos/media/too-big.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M27S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big-terminal","name":"A number too big, an index too far, in a real terminal (C, Go, Rust, cancho)","description":"Every command behind \"A number too big, an index too far\", in real time.","thumbnailUrl":"https://cancho.dev/videos/media/too-big-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/too-big-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M34S"}
 ]}
 </script>
 <style>
@@ -163,7 +165,7 @@ sh cancho-videos/language/quick-start/demo.sh</pre>
 
   <section id="security">
   <h2>Security by construction</h2>
-  <p class="what">What a dependency can do, and how far a program can reach.</p>
+  <p class="what">What a dependency can do, how far a program can reach, and what happens when a number is wrong.</p>
 
   <article id="hidden-read">
     <h3>Your dependency now reads your secrets. Who tells you?</h3>
@@ -226,6 +228,38 @@ sh cancho-videos/language/one-folder/demo.sh</pre>
       <p>An app shows the reports in one folder. Then somebody asks for a file that is not in it. Three requests, and only the first one is a report. The usual way is to join the folder and the name: both tricks work, and it prints the password.</p>
       <p>Go has a good answer: open the folder once, and ask that. Both tricks fail, but you have to know it, and remember it. cancho refuses them too. Its function gets one open folder. It has no name for the rest of the disk, so it cannot ask for it.</p>
       <p>And you can check it without reading the code. One folder, to read. No network, no other programs.</p>
+    </details>
+  </article>
+
+  <article id="too-big">
+    <h3>A number too big, an index too far.</h3>
+    <p>A product that does not fit in 64 bits, and a fourth price where there are three. The same two small programs in C, Go, Rust and cancho: which ones go on with a wrong answer?</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/too-big.jpg" src="media/too-big.mp4" aria-label="A number too big, an index too far. The story"></video>
+        <figcaption><b>The story</b>, 87 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/too-big-terminal.jpg" src="media/too-big-terminal.mp4" aria-label="A number too big, an index too far. The real commands"></video>
+        <figcaption><b>The real commands</b>, 94 seconds, 13 December 2026</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>What it shows</dt><dd>C, Go and Rust’s release build print a wrong total and carry on. Rust’s testing build and every cancho build stop. Past the end of a list, C reads what is there, and the other three stop.</dd>
+      <dt>How far it goes</dt><dd>It compares what you get without asking. Rust checks release builds too with <code>-C overflow-checks=on</code>, and C’s sanitizers catch both mistakes. Go and Rust say why they stop; cancho just stops. The check has a cost: most code hardly notices, a loop that only adds numbers does.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need cancho 0.1.2, Go, Rust and a C compiler, for the C programs.</p>
+      <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
+git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/language/too-big/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/too-big">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/too-big/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>A price, times a count. The program prints this, says nothing, and carries on. One line in each language, and the true answer does not fit in 64 bits. C and Go print a wrong one, with a minus sign. Rust stops while you are testing; the release build goes on. You can ask it to check there too, with one option. cancho has one kind of build, and it stops.</p>
+      <p>There is no fourth price. But there is something in memory, right after the third. C reads it and prints it. Or not: the same file with another compiler printed 0. Go, Rust and cancho all stop. Go and Rust also say why. cancho just stops.</p>
+      <p>Sometimes you want it to wrap around, in a checksum, for example. Then you write that, and everybody can read it. The check is not free. Most code hardly notices it. A loop that only adds numbers does.</p>
     </details>
   </article>
   </section>
