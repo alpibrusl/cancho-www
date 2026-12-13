@@ -12,9 +12,13 @@
     'cancho-forge': [405, 255, 'w'], 'cancho-cache': [560, 335, 's'], 'cancho-hooks': [705, 255, 'n'], 'cancho-gateway': [855, 335, 's'], 'cancho-mqtt': [995, 255, 'n'], 'cancho-dns': [1120, 335, 's'], 'cancho-oci': [1215, 245, 'n'],
     'cancho-schema': [560, 485, 's'], 'cancho-web': [745, 550, 's'], 'cancho-pg': [905, 485, 'n'], 'cancho-log': [1050, 550, 's'], 'cancho-stats': [1170, 465, 'n'], 'cancho-ml': [1200, 600, 's'], 'cancho-mqtt-client': [415, 615, 'w'],
     'cancho-tools': [535, 775, 'w'], 'cancho-table': [690, 775, 's'], 'cancho-client-gen': [855, 775, 's'], 'cancho-code': [610, 865, 's'], 'cancho-fetch': [775, 865, 's'],
-    'cancho-robot': [1030, 775, 'n'], 'cancho-gpu': [1170, 775, 'n'], 'cancho-hdl': [1100, 865, 's'], 'cancho-os': [950, 865, 's']
+    'cancho-robot': [1030, 775, 'n'], 'cancho-gpu': [1170, 775, 'n'], 'cancho-hdl': [1100, 865, 's'], 'cancho-os': [950, 865, 's'],
+    'cancho-db': [575, 225, 'n'], 'cancho-chain': [850, 215, 'n'],
+    'cancho-ssh': [560, 665, 's'], 'cancho-agent': [690, 665, 's'], 'cancho-token': [820, 665, 's'], 'cancho-money': [950, 665, 's'], 'cancho-tz': [1075, 648, 's'],
+    'cancho-plot': [520, 965, 's'], 'cancho-opt': [650, 965, 's'], 'cancho-solve': [780, 965, 's'], 'cancho-flow': [910, 965, 's'],
+    'cancho-rl': [1225, 890, 's'], 'cancho-quantum': [1090, 965, 's']
   };
-  var REGIONS = [['La Pedriza', 120, 205], ['Services', 420, 150], ['Libraries', 640, 392], ['Tools', 345, 872], ['Edge', 1190, 888]];
+  var REGIONS = [['La Pedriza', 120, 205], ['Services', 380, 150], ['Libraries', 640, 392], ['Tools', 345, 872], ['Edge', 1205, 990]];
   var PARKING = [112, 652];
   var ROAD = 'M20,130 C50,300 15,470 52,600 C92,705 230,800 420,892';
   var RIVER = 'M96,110 C130,260 90,420 125,560 C160,690 300,790 470,860 C560,895 600,900 700,905';
@@ -82,8 +86,8 @@
     el('feColorMatrix', { in: 'n', type: 'matrix', values: '0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.12  0 0 0 0.09 0' }, grain);
 
     // paper, with a little grain, and the forest as soft green patches
-    el('rect', { x: 0, y: 100, width: 1300, height: 810, class: 'paper' }, svg);
-    el('rect', { x: 0, y: 100, width: 1300, height: 810, filter: 'url(#paper)', class: 'grain' }, svg);
+    el('rect', { x: 0, y: 100, width: 1300, height: 910, class: 'paper' }, svg);
+    el('rect', { x: 0, y: 100, width: 1300, height: 910, filter: 'url(#paper)', class: 'grain' }, svg);
     var fg = el('g', { filter: 'url(#soft)', class: 'forest' }, svg);
     FOREST.forEach(function (f) { el('ellipse', { cx: f[0], cy: f[1], rx: f[2], ry: f[3] }, fg); });
 

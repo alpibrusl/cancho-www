@@ -5,3 +5,5 @@ Allow: /llms.txt
 
 # /classic/ is the previous version of the home page, kept as the rollback. Its canonical link names /.
 Disallow: /classic/
+
+Sitemap: https://cancho.dev/sitemap.xml
