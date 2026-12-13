@@ -20,7 +20,7 @@
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#quick-start","name":"cancho quick start: see what a program can touch before you run it","description":"Install cancho, write a first program, run it, and ask the compiler what it can touch.","thumbnailUrl":"https://cancho.dev/videos/media/quick-start.jpg","contentUrl":"https://cancho.dev/videos/media/quick-start.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M18S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#quick-start-terminal","name":"cancho quick start, in a real terminal","description":"Every command of the quick start, in real time, starting with the install into an empty home folder.","thumbnailUrl":"https://cancho.dev/videos/media/quick-start-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/quick-start-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT0M56S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#hidden-read","name":"Your dependency now reads your secrets. Who tells you? Python, Go, Rust, cancho","description":"A helper gets an update that also reads a secret file. What Python, Go, Rust and cancho say about it by default.","thumbnailUrl":"https://cancho.dev/videos/media/hidden-read.jpg","contentUrl":"https://cancho.dev/videos/media/hidden-read.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M4S"},
-{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hidden-read-terminal","name":"The hidden read, in a real terminal: Python, Go, Rust, cancho","description":"Every command behind the comparison, in real time.","thumbnailUrl":"https://cancho.dev/videos/media/hidden-read-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hidden-read-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M41S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hidden-read-terminal","name":"The hidden read, in a real terminal: Python, Go, Rust, cancho","description":"Every command behind the comparison, in real time.","thumbnailUrl":"https://cancho.dev/videos/media/hidden-read-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hidden-read-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M43S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#one-folder","name":"Lend a program one folder, not the disk (Go and cancho)","description":"An app shows reports from one folder, and somebody asks for ../secret.txt. The same small app in Go the usual way, in Go with os.Root, and in cancho: which ones print the password?","thumbnailUrl":"https://cancho.dev/videos/media/one-folder.jpg","contentUrl":"https://cancho.dev/videos/media/one-folder.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M15S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#one-folder-terminal","name":"Lend it one folder, in a real terminal (Go and cancho)","description":"Every command behind \"Lend it one folder\", in real time: three requests, asked of three programs.","thumbnailUrl":"https://cancho.dev/videos/media/one-folder-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/one-folder-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M15S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#fix-by-rule","name":"Compiler errors an AI agent can fix: three mistakes, one answer","description":"A first draft with three mistakes. The compiler answers all three at once, as data: a rule with a stable name, and a line. One small change for each, and the program is accepted.","thumbnailUrl":"https://cancho.dev/videos/media/fix-by-rule.jpg","contentUrl":"https://cancho.dev/videos/media/fix-by-rule.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M14S"},
@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
     </dl>
     <div class="run">
       <h4>Run it yourself</h4>
-      <p>You need cancho 0.1.2, clang 15 or newer, Go and Rust.</p>
+      <p>You need cancho 0.1.2, Go, Rust and a C compiler, for the C programs.</p>
       <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
 git clone https://github.com/alpibrusl/cancho-videos
 sh cancho-videos/language/what-is-cancho/demo.sh</pre>
@@ -127,7 +127,7 @@ sh cancho-videos/language/what-is-cancho/demo.sh</pre>
     <h3>Quick start: see what a program can touch before you run it.</h3>
     <p>Install cancho, write a first program, run it, and ask the compiler what it can reach. Then try to hide something, and see it refused.</p>
     <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh</pre>
-    <p>Linux (x86-64, aarch64) and macOS on Apple silicon. The video builds with the default, clang 15 or newer. On Linux, add <code>--backend native</code> to build and run with nothing else installed.</p>
+    <p>Linux (x86-64, aarch64) and macOS on Apple silicon. On Linux the compiler is all you install; on macOS it also uses Apple’s command line tools.</p>
     <div class="pair">
       <figure>
         <video controls playsinline muted preload="none" poster="media/quick-start.jpg" src="media/quick-start.mp4" aria-label="Quick start, the story"></video>
@@ -144,7 +144,7 @@ sh cancho-videos/language/what-is-cancho/demo.sh</pre>
     </dl>
     <div class="run">
       <h4>Run it yourself</h4>
-      <p>You need curl, and clang 15 or newer. The script installs cancho 0.1.2 into a temporary folder, so yours is not touched.</p>
+      <p>You need curl. On macOS, also Apple’s command line tools. The script installs cancho 0.1.2 into a temporary folder, so yours is not touched.</p>
       <pre tabindex="0">git clone https://github.com/alpibrusl/cancho-videos
 sh cancho-videos/language/quick-start/demo.sh</pre>
       <p><a href="https://github.com/alpibrusl/cancho-videos/tree/main/language/quick-start">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/language/quick-start/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
@@ -171,7 +171,7 @@ sh cancho-videos/language/quick-start/demo.sh</pre>
       </figure>
       <figure>
         <video controls playsinline muted preload="none" poster="media/hidden-read-terminal.jpg" src="media/hidden-read-terminal.mp4" aria-label="The hidden read, the real commands"></video>
-        <figcaption><b>The real commands</b>, 101 seconds, 13 December 2026</figcaption>
+        <figcaption><b>The real commands</b>, 103 seconds, 13 December 2026</figcaption>
       </figure>
     </div>
     <dl>
@@ -180,7 +180,7 @@ sh cancho-videos/language/quick-start/demo.sh</pre>
     </dl>
     <div class="run">
       <h4>Run it yourself</h4>
-      <p>You need cancho 0.1.2, clang 15 or newer, Python 3, Go and Rust.</p>
+      <p>You need cancho 0.1.2, Python 3, Go, and Rust with the C compiler it links with.</p>
       <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
 git clone https://github.com/alpibrusl/cancho-videos
 sh cancho-videos/language/hidden-read/demo.sh</pre>
@@ -212,7 +212,7 @@ sh cancho-videos/language/hidden-read/demo.sh</pre>
     </dl>
     <div class="run">
       <h4>Run it yourself</h4>
-      <p>You need cancho 0.1.2, clang 15 or newer, and Go 1.25 or newer.</p>
+      <p>You need cancho 0.1.2 and Go 1.25 or newer. On macOS, also Apple’s command line tools.</p>
       <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
 git clone https://github.com/alpibrusl/cancho-videos
 sh cancho-videos/language/one-folder/demo.sh</pre>
@@ -249,7 +249,7 @@ sh cancho-videos/language/one-folder/demo.sh</pre>
     </dl>
     <div class="run">
       <h4>Run it yourself</h4>
-      <p>You need cancho 0.1.2 and clang 15 or newer.</p>
+      <p>You need cancho 0.1.2. On macOS, also Apple’s command line tools.</p>
       <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
 git clone https://github.com/alpibrusl/cancho-videos
 sh cancho-videos/language/fix-by-rule/demo.sh</pre>
