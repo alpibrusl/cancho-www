@@ -4,6 +4,7 @@
 #   /          the home page written in cancho-ui (docs/www-port/ in alpibrusl/cancho-ui), built by
 #              `cancho-ui build docs/www-port/site/home.cui --page` at the commit named in CANCHO_UI_REV
 #   /classic/  the previous hand-written page (index.html + assets/), unchanged: the rollback
+#   /videos/   the videos, each with the recording of its real commands (videos/index.html)
 #   /next/     a redirect to /, for the preview URL that was published before the switch
 #
 # CANCHO_UI_REV pins the cancho-ui commit, so a build is the same build every time. Change it on
@@ -19,7 +20,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 
-CANCHO_UI_REV="${CANCHO_UI_REV:-7bd89fffba363ec8514c837724d52d87ec02a6ad}"
+CANCHO_UI_REV="${CANCHO_UI_REV:-101957a6a468bb49581e98906ad2ed91fd9cd768}"
 
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 fail() { echo "build_site: $*" >&2; exit 1; }
@@ -59,7 +60,8 @@ BIN="${CARGO_TARGET_DIR:-$UI/target}/release/cancho-ui"
 
 # 4. What the old site served at the root and the port does not carry stays served at the same URL.
 echo "cancho.dev" > "$WORK/root/CNAME"
-cp robots.txt "$WORK/root/robots.txt"
+cp robots.txt sitemap.xml "$WORK/root/"
+cp -r videos "$WORK/root/videos"   # the videos page, a hand-written page that uses the port's fonts and logo
 mkdir -p "$WORK/root/data" "$WORK/root/assets/fonts"
 cp data/demos.json "$WORK/root/data/demos.json"
 cp assets/fonts/OFL-*.txt "$WORK/root/assets/fonts/"

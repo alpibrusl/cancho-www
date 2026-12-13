@@ -39,7 +39,7 @@ def paths_md():
 
 def verifies_md():
     v, out = data["verifies"], []
-    for key, title in (("compiler", "Verified by the compiler"), ("tests", "Exercised by tests"), ("open", "Still being established")):
+    for key, title in (("compiler", "Verified by the compiler"), ("tests", "Exercised by tests"), ("open", "Before you rely on it")):
         out += [f"### {title}", ""]
         for it in v[key]:
             out.append(f"- {it['claim']} (" + ", ".join(f"[{l}]({u})" for l, u in it["evidence"]) + ")")
@@ -65,7 +65,7 @@ def agents_md():
         "",
         f"> {data['tagline']}",
         "",
-        f"Status: pre-1.0. As of {data['as_of']}. Alpha products are built with it; the compiler is written in cancho, with no Rust, release 0.1.1, built from a committed seed with clang alone; it writes code with LLVM for Linux and macOS, and a backend of its own is started and generates no code yet. cancho-os, an operating system written in cancho with no Linux and no C, has booted one real Raspberry Pi 4.",
+        f"Status, {data['as_of']}: {data['status']}",
         "",
         "## The idea",
         "",
@@ -95,7 +95,7 @@ def agents_md():
         "## Where to start",
         "",
     ] + paths_md() + [
-        "## What is verified, and what is not",
+        "## What is verified",
         "",
         data["verifies"]["disclaimer"],
         "",
@@ -148,7 +148,7 @@ def llms_txt():
         "",
         f"> {data['tagline']}",
         "",
-        "Status: pre-1.0. Alpha products are built with it; the compiler is written in cancho, with no Rust, release 0.1.1, built from a committed seed with clang alone; it writes code with LLVM for Linux and macOS, and a backend of its own is started and generates no code yet. cancho-os, an operating system written in cancho with no Linux and no C, has booted one real Raspberry Pi 4. See the roadmap for what is open.",
+        f"Status, {data['as_of']}: {data['status']}",
         "",
         f"Manifesto (the idea behind it): {data['manifesto']}",
         "Source: https://github.com/alpibrusl/cancho",
@@ -156,6 +156,7 @@ def llms_txt():
         "Roadmap: https://alpibrusl.github.io/cancho/ROADMAP.html",
         "Writing cancho programs (agents): https://github.com/alpibrusl/cancho/blob/main/AGENTS.md",
         f"This site as Markdown: {site}agents.md",
+        f"Videos, each with the recording of its real commands: {site}videos/",
         f"Everything in one file: {site}llms-full.txt",
         f"The ecosystem as JSON: {site}data/ecosystem.json",
         "",
@@ -222,7 +223,7 @@ def md_code(s):
 
 def verifies_html():
     v = data["verifies"]
-    cols = [("compiler", "Verified by the compiler", "ok"), ("tests", "Exercised by tests", "tests"), ("open", "Still being established", "todo")]
+    cols = [("compiler", "Verified by the compiler", "ok"), ("tests", "Exercised by tests", "tests"), ("open", "Before you rely on it", "todo")]
     out = ['<div class="verif reveal">']
     for key, title, cls in cols:
         out.append(f'  <div class="v {cls}"><h3>{title}</h3><ul>')
@@ -245,7 +246,7 @@ def news_html():
             out.append(f"    <li><b>{md_code(it['title'])}</b> {md_code(it['text'])} <span class=\"evs\">{ev}</span></li>")
         out.append("  </ul></div>")
     out.append("</div>")
-    out.append(f'<p class="note">As of {html.escape(data["as_of"])}. “Built” here means built and checked as the linked document says; “next” is a direction, not a date.</p>')
+    out.append(f'<p class="note">As of {html.escape(data["as_of"])}. “Next” is a direction, not a date.</p>')
     return "\n".join(out)
 
 

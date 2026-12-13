@@ -12,6 +12,8 @@ jobs:
         run: python3 scripts/gen_agent_files.py --check
       - name: The stories page is what data/stories.json says
         run: python3 scripts/gen_stories.py --check
+      - name: The site says what works, and names the latest release
+        run: sh scripts/check_message.sh
       - name: Only public repositories are listed
         run: python3 scripts/check_public.py
       # Builds / (cancho-ui at the pinned commit), /classic/ and /next/, fails if data/ecosystem.json differs from the

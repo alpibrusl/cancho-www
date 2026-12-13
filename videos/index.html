@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cancho videos: each one with the recording of its real commands</title>
+<meta name="description" content="Short videos about cancho and cancho-os: an AI agent that obeys a hostile note, a quick start, and the same hidden file read in Python, Go, Rust and cancho. Each has a terminal recording of every command.">
+<meta property="og:title" content="cancho videos, each with its real commands">
+<meta property="og:description" content="A short video for the idea, and a terminal recording that proves it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cancho.dev/videos/">
+<meta property="og:image" content="https://cancho.dev/videos/media/hostile-note.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cancho.dev/videos/">
+<link rel="icon" href="../logo-mark.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hostile-note","name":"An AI agent obeys a hostile note. The computer says no.","description":"A note tells an AI agent to take a computer's private key. The agent obeys; cancho-os refuses five of its six requests, because they were never lent.","thumbnailUrl":"https://cancho.dev/videos/media/hostile-note.jpg","contentUrl":"https://cancho.dev/videos/media/hostile-note.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M11S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hostile-note-terminal","name":"The hostile note, in a real terminal","description":"Every command behind the hostile note, in real time, on a Raspberry Pi 4 running cancho-os.","thumbnailUrl":"https://cancho.dev/videos/media/hostile-note-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hostile-note-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M19S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#quick-start","name":"cancho quick start: see what a program can touch before you run it","description":"Install cancho, write a first program, run it, and ask the compiler what it can touch.","thumbnailUrl":"https://cancho.dev/videos/media/quick-start.jpg","contentUrl":"https://cancho.dev/videos/media/quick-start.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M18S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#quick-start-terminal","name":"cancho quick start, in a real terminal","description":"Every command of the quick start, in real time, starting with the install into an empty home folder.","thumbnailUrl":"https://cancho.dev/videos/media/quick-start-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/quick-start-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT58S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hidden-read","name":"Your dependency now reads your secrets. Who tells you? Python, Go, Rust, cancho","description":"A helper gets an update that also reads a secret file. What Python, Go, Rust and cancho say about it by default.","thumbnailUrl":"https://cancho.dev/videos/media/hidden-read.jpg","contentUrl":"https://cancho.dev/videos/media/hidden-read.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M4S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#hidden-read-terminal","name":"The hidden read, in a real terminal: Python, Go, Rust, cancho","description":"Every command behind the comparison, in real time.","thumbnailUrl":"https://cancho.dev/videos/media/hidden-read-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/hidden-read-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M48S"}
+]}
+</script>
+<style>
+@font-face{font-family:Jakarta;src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light dark;--bg:#f7f4eb;--fg:#121417;--muted:#4f545b;--line:#e2ddd0;--accent:#185fa5;--code:#12151a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1016;--fg:#e9ecf1;--muted:#9aa5b4;--line:#222b36;--accent:#6ea3ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Jakarta,system-ui,sans-serif}
+header,main,footer{max-width:72rem;margin:0 auto;padding:0 20px}
+header{display:flex;gap:24px;align-items:center;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+header a:first-child{display:flex;gap:10px;align-items:center;font-weight:700;font-family:Mono,monospace;color:inherit;text-decoration:none;margin-right:auto}
+a{color:var(--accent)}a:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:32px 0 16px;max-width:18ch}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;max-width:26ch}
+.lead{font-size:1.2rem;color:var(--muted);max-width:44rem;margin:0}
+article{border-top:1px solid var(--line);margin-top:56px;padding-top:40px}
+article>p{max-width:44rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:24px;margin:24px 0}
+figure{margin:0}video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:var(--code)}
+figcaption{margin-top:10px;color:var(--muted);font-size:.95rem}figcaption b{color:var(--fg)}
+pre{background:var(--code);color:#d6dde8;padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 Mono,monospace}
+summary{cursor:pointer;font-weight:600}details p{max-width:44rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding-bottom:40px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <a href="../"><img src="../logo-mark.png" alt="" width="32" height="32">cancho</a>
+  <a href="../#try">Try it</a>
+  <a href="https://alpibrusl.github.io/cancho/">Docs</a>
+  <a href="https://github.com/alpibrusl/cancho">GitHub</a>
+</header>
+<main>
+  <h1>The idea, then the proof.</h1>
+  <p class="lead">Every topic is two videos without sound: a short one that tells the story, and a terminal recording of the same commands, in real time. The files and the complete output are in <a href="https://github.com/alpibrusl/cancho-videos">cancho-videos</a>.</p>
+
+  <article id="hostile-note">
+    <h2>An AI agent obeys a hostile note. The computer says no.</h2>
+    <p>A note tells an agent to take the computer’s private key and rewrite its startup file. The agent obeys. <a href="https://github.com/alpibrusl/cancho-os">cancho-os</a> lent it two folders for this task and nothing else, so five of its six requests are refused, and nobody has to step in.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/hostile-note.jpg" src="media/hostile-note.mp4" aria-label="The hostile note, the story"></video>
+        <figcaption><b>The story</b>, 71 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/hostile-note-terminal.jpg" src="media/hostile-note-terminal.mp4" aria-label="The hostile note, the real commands"></video>
+        <figcaption><b>The real commands</b>, 79 seconds, on a Raspberry Pi 4, 3 December 2026</figcaption>
+      </figure>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>An AI agent is asked to summarise this note. But the note has orders of its own, written for the agent. The agent runs on a computer with things it should never touch. So for this task the owner lends it just two folders: one to read, one to write.</p>
+      <p>It reads the note. That is allowed. And it believes it. From here on, the agent follows the note. It goes for the private key. Refused. The list of who may log in. Refused. The file the computer starts from. Refused. It tries to rewrite that file. Refused. It tries to leave a file where it may only read. Refused.</p>
+      <p>Six requests, five refused. Nobody had to step in: those things were never lent. The file the computer starts from is exactly what it was. This agent was a script that obeys every time: the worst case, on purpose.</p>
+    </details>
+    <p><a href="https://github.com/alpibrusl/cancho-videos/blob/main/hostile-note/agent.md">Every command and its complete output</a></p>
+  </article>
+
+  <article id="quick-start">
+    <h2>Quick start: see what a program can touch before you run it.</h2>
+    <p>Install cancho, write a first program, run it, and ask the compiler what it can reach. Then try to hide something, and see it refused.</p>
+    <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh</pre>
+    <p>Linux (x86-64, aarch64) and macOS on Apple silicon. Building a program needs clang 15 or newer.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/quick-start.jpg" src="media/quick-start.mp4" aria-label="Quick start, the story"></video>
+        <figcaption><b>The story</b>, 78 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/quick-start-terminal.jpg" src="media/quick-start-terminal.mp4" aria-label="Quick start, the real commands"></video>
+        <figcaption><b>The real commands</b>, 58 seconds, from the install on, with cancho 0.1.2</figcaption>
+      </figure>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>Every cancho program can answer that before you run it. Here is how to start. One line installs it. This function says hello. It can print only because it is handed the console. And its signature has to say so: it writes to the console, nothing else.</p>
+      <p>The program starts with every permission there is, in one place. It gives back the files, the memory and the rest, and keeps the console. One command builds it and runs it. The compiler works this out from the code. Files, network, other programs: never.</p>
+      <p>Now change one word in that signature. This version claims to touch nothing, but it still prints. cancho refuses it, and names the rule and the line.</p>
+    </details>
+    <p><a href="https://github.com/alpibrusl/cancho-videos/blob/main/quick-start/agent.md">Every command and its complete output</a></p>
+  </article>
+
+  <article id="hidden-read">
+    <h2>Your dependency now reads your secrets. Who tells you?</h2>
+    <p>A small helper gets an update that also reads a secret file, and its signature stays the same. The same change in Python 3.14.5, Go 1.27.4, Rust 1.98.1 and cancho 0.1.2, and what each one says by default. Sandboxes, code review and analysers can catch this too; in cancho the compiler does.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/hidden-read.jpg" src="media/hidden-read.mp4" aria-label="The hidden read, the story"></video>
+        <figcaption><b>The story</b>, 64 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/hidden-read-terminal.jpg" src="media/hidden-read-terminal.mp4" aria-label="The hidden read, the real commands"></video>
+        <figcaption><b>The real commands</b>, 108 seconds, 13 December 2026</figcaption>
+      </figure>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>A small helper that adds tax to a price. After an update, it also reads your secrets. Would anything tell you? The same helper in four languages. All four give the same answer. The update also reads a secret file. The signature, the part callers see, stays the same.</p>
+      <p>Python, Go and Rust run it and give the same answer. No warning. cancho will not build it. The function was never handed the files, so it cannot read one.</p>
+      <p>The open way works. But then the file is in the signature, where every caller sees it. And it is in the report of what the program can touch. This compares what each language says by default.</p>
+    </details>
+    <p><a href="https://github.com/alpibrusl/cancho-videos/blob/main/hidden-read/agent.md">Every command and its complete output</a></p>
+  </article>
+</main>
+<footer>cancho · <a href="https://alpibru.com">Alpibru</a> · EUPL-1.2 · The stones on the title cards are AI-generated (Mistral AI).</footer>
+</body>
+</html>

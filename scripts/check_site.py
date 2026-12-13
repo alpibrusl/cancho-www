@@ -210,7 +210,7 @@ def main():
     for rel in ["CNAME", "robots.txt", "agents.md", "llms.txt", "llms-full.txt", "data/ecosystem.json",
                 "data/demos.json", "og.png", "logo.png", "logo-mark.png", "demo/demo.mp4", "demo/demo.webm",
                 "demo/poster.png", "demo/demo.cast", "assets/fonts/OFL-Caveat.txt", "assets/fonts/OFL-JetBrainsMono.txt",
-                "assets/fonts/OFL-PlusJakartaSans.txt"]:
+                "assets/fonts/OFL-PlusJakartaSans.txt", "sitemap.xml", "videos/index.html"]:
         f = tree / rel
         if not f.is_file() or f.stat().st_size == 0:
             bad(f"/{rel}: missing or empty")
@@ -275,6 +275,14 @@ def main():
         if c.canonical != site:
             bad(f"/classic/: canonical is {c.canonical!r}, expected {site!r}")
     check_assets(tree, "classic")
+
+    # /videos/
+    v = check_page(tree, "videos/index.html", site)
+    if v:
+        if len(v.h1) != 1 or not norm_text(v.title):
+            bad("/videos/: expected a <title> and exactly one h1")
+        if v.canonical != site + "videos/":
+            bad(f"/videos/: canonical is {v.canonical!r}")
 
     # /next/
     n = check_page(tree, "next/index.html", site)
