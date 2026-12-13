@@ -32,7 +32,9 @@
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#bad-kernel","name":"Everyone approved it. Then the operating system crashed.","description":"A mistake goes into an operating system, on purpose. Two computers build it and get the same file. A second AI agent says yes. The new system starts, is asked its first question, and crashes. The computer goes back to the old one by itself.","thumbnailUrl":"https://cancho.dev/videos/media/bad-kernel.jpg","contentUrl":"https://cancho.dev/videos/media/bad-kernel.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M28S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#bad-kernel-terminal","name":"The bad kernel, in a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"Everyone approved it. Then the operating system crashed\": the mistake, the two builds, the yes, and the Raspberry Pi 4's own record of trying the new system and going back.","thumbnailUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/bad-kernel-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT2M44S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big","name":"A number too big, an index too far: C, Go, Rust and cancho","description":"5,000,000,000 times 2,000,000,000 does not fit in 64 bits. C, Go and Rust's release build print a wrong total and carry on. Rust's testing build stops, and so does cancho, in every build. Then three prices, and somebody asks for the fourth: C reads whatever is next to them, and the other three stop.","thumbnailUrl":"https://cancho.dev/videos/media/too-big.jpg","contentUrl":"https://cancho.dev/videos/media/too-big.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M27S"},
-{"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big-terminal","name":"A number too big, an index too far, in a real terminal (C, Go, Rust, cancho)","description":"Every command behind \"A number too big, an index too far\", in real time.","thumbnailUrl":"https://cancho.dev/videos/media/too-big-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/too-big-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M34S"}
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big-terminal","name":"A number too big, an index too far, in a real terminal (C, Go, Rust, cancho)","description":"Every command behind \"A number too big, an index too far\", in real time.","thumbnailUrl":"https://cancho.dev/videos/media/too-big-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/too-big-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M34S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#what-is-cancho-os","name":"What is cancho-os? An operating system for agents","description":"An agent is a new kind of user: fast, with nobody watching, and it may obey what it reads. cancho-os is a small operating system made for that user. It is written in cancho, with no Linux and no C under it, and runs on a Raspberry Pi 4 or 5, or in QEMU on your computer.","thumbnailUrl":"https://cancho.dev/videos/media/what-is-cancho-os.jpg","contentUrl":"https://cancho.dev/videos/media/what-is-cancho-os.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M28S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#what-is-cancho-os-terminal","name":"What is cancho-os? The real commands, on a running system","description":"Every command behind \"What is cancho-os?\", in real time. The system runs in QEMU, built from source by cancho 0.1.2 just before: you need no board to try it.","thumbnailUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M32S"}
 ]}
 </script>
 <style>
@@ -303,6 +305,39 @@ sh cancho-videos/language/fix-by-rule/demo.sh</pre>
   <section id="os">
   <h2>cancho-os</h2>
   <p class="what">The same idea, one level down: an operating system that lends each program what its task needs, on real hardware.</p>
+
+  <article id="what-is-cancho-os">
+    <h3>What is cancho-os?</h3>
+    <p>An operating system for agents, written in cancho, with no Linux and no C under it. The same small job, given to a program of yours, to a container and to cancho-os: what can each one reach, and what is left to read afterwards?</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/what-is-cancho-os.jpg" src="media/what-is-cancho-os.mp4" aria-label="What is cancho-os? The story"></video>
+        <figcaption><b>The story</b>, 88 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/what-is-cancho-os-terminal.jpg" src="media/what-is-cancho-os-terminal.mp4" aria-label="What is cancho-os? The real commands"></video>
+        <figcaption><b>The real commands</b>, 92 seconds, in QEMU, 13 December 2026</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>What it shows</dt><dd>The owner lends one folder to the agent’s key. The system refuses the rest, writes down what was refused and what was changed, puts a change back with one command, and lends less while it runs.</dd>
+      <dt>How far it goes</dt><dd>A container or a separate Linux user also keeps a program to one folder. The agent here is a script. cancho-os is young, and its SSH has been read only by its author: use it on a network you trust.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>No board needed. You need cancho 0.1.2, git, Docker, QEMU (<code>qemu-system-aarch64</code>), mtools and ssh. The script builds the system from source first, which took about half a minute on our Mac.</p>
+      <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
+git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/os/what-is-cancho-os/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/what-is-cancho-os/demo.sh">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/what-is-cancho-os/setup.sh">How it is built and started</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/what-is-cancho-os/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>You give an agent a small job. On your computer, it can read whatever you can read. Most agents run on a system like this one: Linux. cancho-os is another system. There is no Linux under it. And no C: the drivers, the network and SSH are cancho too.</p>
+      <p>Why another one? Because an agent is a new kind of user. It is fast. Nobody is watching it. It may obey what it reads. So the system should not have to trust it.</p>
+      <p>The same two folders, and the agent asks for the PIN. What you start can read what you can read. A container can be given one folder; that works too. cancho-os lends the folder to a key, and keeps a record.</p>
+      <p>Inside its folder, the agent can still make a mistake. It changes the wrong word. The record has what it changed, and what it was refused. One command puts that run back. One more lends it less, and nothing has to start again.</p>
+    </details>
+  </article>
 
   <article id="hostile-note">
     <h3>An AI agent obeys a hostile note. The computer says no.</h3>
