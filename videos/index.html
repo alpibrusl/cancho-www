@@ -34,7 +34,11 @@
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big","name":"A number too big, an index too far: C, Go, Rust and cancho","description":"5,000,000,000 times 2,000,000,000 does not fit in 64 bits. C, Go and Rust's release build print a wrong total and carry on. Rust's testing build stops, and so does cancho, in every build. Then three prices, and somebody asks for the fourth: C reads whatever is next to them, and the other three stop.","thumbnailUrl":"https://cancho.dev/videos/media/too-big.jpg","contentUrl":"https://cancho.dev/videos/media/too-big.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M27S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big-terminal","name":"A number too big, an index too far, in a real terminal (C, Go, Rust, cancho)","description":"Every command behind \"A number too big, an index too far\", in real time.","thumbnailUrl":"https://cancho.dev/videos/media/too-big-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/too-big-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M34S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#what-is-cancho-os","name":"What is cancho-os? An operating system for agents","description":"An agent is a new kind of user: fast, with nobody watching, and it may obey what it reads. cancho-os is a small operating system made for that user. It is written in cancho, with no Linux and no C under it, and runs on a Raspberry Pi 4 or 5, or in QEMU on your computer.","thumbnailUrl":"https://cancho.dev/videos/media/what-is-cancho-os.jpg","contentUrl":"https://cancho.dev/videos/media/what-is-cancho-os.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M28S"},
-{"@type":"VideoObject","@id":"https://cancho.dev/videos/#what-is-cancho-os-terminal","name":"What is cancho-os? The real commands, on a running system","description":"Every command behind \"What is cancho-os?\", in real time. The system runs in QEMU, built from source by cancho 0.1.2 just before: you need no board to try it.","thumbnailUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M32S"}
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#what-is-cancho-os-terminal","name":"What is cancho-os? The real commands, on a running system","description":"Every command behind \"What is cancho-os?\", in real time. The system runs in QEMU, built from source by cancho 0.1.2 just before: you need no board to try it.","thumbnailUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M32S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#who-said-yes","name":"An AI agent wrote this file. Who allowed it?","description":"A person lends an AI agent a few permissions. That agent hands some of the work to a second agent, on another computer, and can only pass on less than it was given. The work order asks for more than that, and the computer refuses.","thumbnailUrl":"https://cancho.dev/videos/media/who-said-yes.jpg","contentUrl":"https://cancho.dev/videos/media/who-said-yes.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT1M30S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#who-said-yes-terminal","name":"Who said yes? In a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"An AI agent wrote this file. Who allowed it?\": what was lent to each agent, the attempt to lend more, the work order, what the second agent asked its computer for, the record, and the check of every signature on a third computer.","thumbnailUrl":"https://cancho.dev/videos/media/who-said-yes-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/who-said-yes-terminal.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT3M54S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#one-yes","name":"Three ways to steal a yes from a human","description":"Agents ask, and a person says yes. So a hostile agent does not need your password: it needs your yes. Three ways to take it: swap the file after you approved it, paint a harmless question over the real one on your screen, or use the same yes twice. cancho-os refuses all three, and the same install done properly works.","thumbnailUrl":"https://cancho.dev/videos/media/one-yes.jpg","contentUrl":"https://cancho.dev/videos/media/one-yes.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT1M28S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#one-yes-terminal","name":"Three ways to steal a yes, in a real terminal (cancho-os in QEMU)","description":"Every command behind \"Three ways to steal a yes from a human\", in real time: the swapped file, the painted question, the yes used twice, the same install done properly, and the system's own record.","thumbnailUrl":"https://cancho.dev/videos/media/one-yes-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/one-yes-terminal.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT2M0S"}
 ]}
 </script>
 <style>
@@ -77,6 +81,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:24px;padding
   <a href="../#try">Try it</a>
   <a href="https://alpibrusl.github.io/cancho/">Docs</a>
   <a href="https://github.com/alpibrusl/cancho">GitHub</a>
+  <a href="https://www.youtube.com/@cancho-dev">YouTube</a>
 </header>
 <main>
   <h1>The idea, then the proof.</h1>
@@ -368,6 +373,35 @@ sh cancho-videos/os/what-is-cancho-os/demo.sh</pre>
     </details>
   </article>
 
+  <article id="who-said-yes">
+    <h3>An AI agent wrote this file. Who allowed it?</h3>
+    <p>A person lends an AI agent a few permissions. That agent hands some of the work to a second agent, on another computer, and can only pass on less than it was given. At the end, a third computer follows one file back to the person who said yes first.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/who-said-yes.jpg" src="media/who-said-yes.mp4" aria-label="An AI agent wrote this file. Who allowed it? The story"></video>
+        <figcaption><b>The story</b>, 90 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/who-said-yes-terminal.jpg" src="media/who-said-yes-terminal.mp4" aria-label="An AI agent wrote this file. Who allowed it? The real commands"></video>
+        <figcaption><b>The real commands</b>, 3 min 54 s, on a Raspberry Pi 4 and a Pi 5, 12 December 2026</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>What it shows</dt><dd>The first agent tries to lend more than it has, and is refused. The work order asks the second agent for three things it was not lent; the files it tries to open stay closed, and it writes its one report. A Mac then checks the record and every signature, from that report back to the person.</dd>
+      <dt>How far it goes</dt><dd>The two models decide what to ask their computers for; a script types the rest with each agent’s key. The signatures say who allowed the write. They do not say that the report is right.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need a cancho-os kernel you built, <code>token</code> from cancho-tools, QEMU, Python 3, mtools, jq and an ssh key; the top of the script says how to call it. It runs the same session on two simulated machines, with a scripted model or a real one.</p>
+      <p><a href="https://github.com/alpibrusl/cancho-os/blob/main/demo-c.sh">The script</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/who-said-yes/expected.txt">Every command and its output</a> · <a href="https://github.com/alpibrusl/cancho-os/blob/main/docs/film-c.md">How it is checked</a></p>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>One file, on one computer. An agent wrote it. Another agent gave it the job. So who said yes? It starts with a person. They lend the first agent four things, for eight hours. It wants to hand on some of the work, to an agent on another computer. It first tries to lend more than it has. Refused. So it lends less: fewer folders, one computer, one hour. Each hand-over can only get smaller. The second computer checks that itself.</p>
+      <p>The work order tells the second agent to do three things it was not lent. It tries to open those files. The computer refuses each one. It writes what it was allowed to write: one report. That is our file.</p>
+      <p>Now a third computer takes the file. It trusts neither of the other two. The record says which agent wrote it. A signature says who lent that agent the right. And another one, who said yes first: the person. It checks every signature itself. All of them hold.</p>
+    </details>
+  </article>
+
   <article id="two-boards">
     <h3>An AI agent changes its own operating system. Who checks it?</h3>
     <p>An agent changes one line of the system it runs on, and its computer compiles the new one. It cannot approve it. A second agent, on another computer and with another company’s model, makes the same change and builds it too. The yes comes only because both files are the same.</p>
@@ -396,6 +430,7 @@ sh cancho-videos/os/what-is-cancho-os/demo.sh</pre>
       <p>The new system is running, with the new line. What if both agents agree on a mistake? That is the next video.</p>
     </details>
   </article>
+
   <article id="bad-kernel">
     <h3>Everyone approved it. Then the operating system crashed.</h3>
     <p>A mistake goes into the system, on purpose. Two computers build it and get the same file, and the second agent says yes. The new system starts, is asked its first question, and crashes. The computer goes back to the old one by itself.</p>
@@ -422,6 +457,36 @@ sh cancho-videos/os/what-is-cancho-os/demo.sh</pre>
       <p>This line is right. This one is wrong: the system will start, and then it will crash. We put the mistake in on purpose, and gave it to both computers. Both build it, and both get the same file. The second agent sees that they match, and says yes. The checks did their job. They just cannot see a mistake everybody shares.</p>
       <p>This computer does not trust a yes. It starts the new system one time, and the old one stays where it was. It starts, so the computer asks it a first question. It crashes before it can answer. The computer restarts into the old system. Nobody touched it.</p>
       <p>Every step is written down, where no agent can write. Tried once, did not answer, went back. Approval is one check. Coming up and answering is another.</p>
+    </details>
+  </article>
+
+  <article id="one-yes">
+    <h3>Three ways to steal a yes from a human</h3>
+    <p>Agents ask, and a person says yes. So a hostile agent does not need your password: it needs your yes. It swaps the file after you approved it, paints a harmless question over the real one, or uses the same yes twice. cancho-os refuses all three.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/one-yes.jpg" src="media/one-yes.mp4" aria-label="Three ways to steal a yes from a human The story"></video>
+        <figcaption><b>The story</b>, 88 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/one-yes-terminal.jpg" src="media/one-yes-terminal.mp4" aria-label="Three ways to steal a yes from a human The real commands"></video>
+        <figcaption><b>The real commands</b>, 2 minutes, cancho-os in QEMU, 13 December 2026</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>What it shows</dt><dd>A yes is good for one file, known by its fingerprint, and once. A question with hidden characters in it is never put to you. And the honest install, with an honest yes, works.</dd>
+      <dt>How far it goes</dt><dd>The painted question worked on cancho-os until we tried it; it was fixed the same day. The hostile agent is a script, and small files stand for the kernels it wants to install.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>You need a cancho-os kernel you built, QEMU, mtools and ssh. The script makes its own keys and its own disk, and stops at the first step that does not end as it should.</p>
+      <p><a href="https://github.com/alpibrusl/cancho-os/blob/main/demo-yes.sh">The script</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/one-yes/expected.txt">Every command and its output</a> · <a href="https://github.com/alpibrusl/cancho-os/blob/main/docs/attacks.md">How it is checked</a></p>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>An agent asks you something harmless. You would say yes. It is asking for something else. It painted over the question.</p>
+      <p>The agent asks to install a file. Somebody checks it, and says yes. Then the agent changes what is inside. The yes was for the first file’s fingerprint, not for its name. The fingerprint is checked again. Nothing is installed.</p>
+      <p>Now it asks for the bad file, openly. Then a second question, with hidden characters that move the cursor. On a screen, it wipes the first one and writes something harmless there. So the system refuses the second question. The real one stays visible. This one worked on cancho-os, until we tried it. It is fixed.</p>
+      <p>Last: an honest question, and an honest yes. It works. Saying no to everything would prove nothing. But the yes is spent. The next time, it has to ask again. If a machine waits for your yes, ask what that yes can be used for.</p>
     </details>
   </article>
   </section>
