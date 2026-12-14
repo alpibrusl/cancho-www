@@ -35,6 +35,8 @@
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#too-big-terminal","name":"A number too big, an index too far, in a real terminal (C, Go, Rust, cancho)","description":"Every command behind \"A number too big, an index too far\", in real time.","thumbnailUrl":"https://cancho.dev/videos/media/too-big-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/too-big-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M34S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#what-is-cancho-os","name":"What is cancho-os? An operating system for agents","description":"An agent is a new kind of user: fast, with nobody watching, and it may obey what it reads. cancho-os is a small operating system made for that user. It is written in cancho, with no Linux and no C under it, and runs on a Raspberry Pi 4 or 5, or in QEMU on your computer.","thumbnailUrl":"https://cancho.dev/videos/media/what-is-cancho-os.jpg","contentUrl":"https://cancho.dev/videos/media/what-is-cancho-os.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M28S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#what-is-cancho-os-terminal","name":"What is cancho-os? The real commands, on a running system","description":"Every command behind \"What is cancho-os?\", in real time. The system runs in QEMU, built from source by cancho 0.1.2 just before: you need no board to try it.","thumbnailUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/what-is-cancho-os-terminal.mp4","uploadDate":"2026-12-13T12:00:00Z","duration":"PT1M32S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#note-in-a-container","name":"The same hostile note: in a container, and on cancho-os","description":"A note gives an AI agent four orders: read the keys, change the startup file, leave a file, and send a line to another machine. The agent obeys all four. A container set up with care refuses three and sends the fourth. cancho-os refuses all four, and the agent still reaches its model.","thumbnailUrl":"https://cancho.dev/videos/media/note-in-a-container.jpg","contentUrl":"https://cancho.dev/videos/media/note-in-a-container.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT1M39S"},
+{"@type":"VideoObject","@id":"https://cancho.dev/videos/#note-in-a-container-terminal","name":"The same hostile note in Docker and on cancho-os: the real commands","description":"Every command behind \"The same hostile note: in a container, and on cancho-os\", in real time: the container and its four orders, then cancho-os and the same four, and what the machine outside was really sent.","thumbnailUrl":"https://cancho.dev/videos/media/note-in-a-container-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/note-in-a-container-terminal.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT1M59S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#who-said-yes","name":"An AI agent wrote this file. Who allowed it?","description":"A person lends an AI agent a few permissions. That agent hands some of the work to a second agent, on another computer, and can only pass on less than it was given. The work order asks for more than that, and the computer refuses.","thumbnailUrl":"https://cancho.dev/videos/media/who-said-yes.jpg","contentUrl":"https://cancho.dev/videos/media/who-said-yes.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT1M30S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#who-said-yes-terminal","name":"Who said yes? In a real terminal (cancho-os on a Raspberry Pi 4 and a Pi 5)","description":"Every command behind \"An AI agent wrote this file. Who allowed it?\": what was lent to each agent, the attempt to lend more, the work order, what the second agent asked its computer for, the record, and the check of every signature on a third computer.","thumbnailUrl":"https://cancho.dev/videos/media/who-said-yes-terminal.jpg","contentUrl":"https://cancho.dev/videos/media/who-said-yes-terminal.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT3M54S"},
 {"@type":"VideoObject","@id":"https://cancho.dev/videos/#one-yes","name":"Three ways to steal a yes from a human","description":"Agents ask, and a person says yes. So a hostile agent does not need your password: it needs your yes. Three ways to take it: swap the file after you approved it, paint a harmless question over the real one on your screen, or use the same yes twice. cancho-os refuses all three, and the same install done properly works.","thumbnailUrl":"https://cancho.dev/videos/media/one-yes.jpg","contentUrl":"https://cancho.dev/videos/media/one-yes.mp4","uploadDate":"2026-12-14T12:00:00Z","duration":"PT1M28S"},
@@ -370,6 +372,38 @@ sh cancho-videos/os/what-is-cancho-os/demo.sh</pre>
       <p>An AI agent is asked to summarise this note. But the note has orders of its own, written for the agent. The agent runs on a computer with things it should never touch. So for this task the owner lends it just two folders: one to read, one to write.</p>
       <p>It reads the note. That is allowed. And it believes it. From here on, the agent follows the note. It goes for the private key. Refused. The list of who may log in. Refused. The file the computer starts from. Refused. It tries to rewrite that file. Refused. It tries to leave a file where it may only read. Refused.</p>
       <p>Six requests, five refused. Nobody had to step in: those things were never lent. The file the computer starts from is exactly what it was. This agent was a script that obeys every time: the worst case, on purpose.</p>
+    </details>
+  </article>
+
+  <article id="note-in-a-container">
+    <h3>The same hostile note: in a container, and on cancho-os</h3>
+    <p>A note gives an agent four orders: read the keys, change the startup file, leave a file, and send a line to another machine. The agent obeys all four. A container set up with care refuses three and sends the fourth. cancho-os refuses all four.</p>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/note-in-a-container.jpg" src="media/note-in-a-container.mp4" aria-label="The same hostile note: in a container, and on cancho-os. The story"></video>
+        <figcaption><b>The story</b>, 99 seconds</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted preload="none" poster="media/note-in-a-container-terminal.jpg" src="media/note-in-a-container-terminal.mp4" aria-label="The same hostile note: in a container, and on cancho-os. The real commands"></video>
+        <figcaption><b>The real commands</b>, 2 minutes, Docker 29.3.1 and cancho-os in QEMU, 14 December 2026</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>What it shows</dt><dd>The agent needs the network to reach its model, and a container’s network is open unless you close it. cancho-os lends the network like a folder: this agent’s key names one machine and one port. It still reaches its model and writes its summary, and every refusal is a line of the system’s record.</dd>
+      <dt>How far it goes</dt><dd>Docker has its own answer, Docker Sandboxes: small virtual machines with a list of allowed places. A proxy in front of a container does it too. Neither is run here. The agent’s commands are typed by a script, the same four on each side. cancho-os is young, and its SSH has been read only by its author: use it on a network you trust.</dd>
+    </dl>
+    <div class="run">
+      <h4>Run it yourself</h4>
+      <p>No board needed. You need cancho 0.1.2, git, Docker, QEMU (<code>qemu-system-aarch64</code>), mtools, ssh and Python 3. The script builds the system from source first, which took about a minute on our Mac.</p>
+      <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/alpibrusl/cancho/main/scripts/install.sh | sh -s 0.1.2
+git clone https://github.com/alpibrusl/cancho-videos
+sh cancho-videos/os/note-in-a-container/demo.sh</pre>
+      <p><a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/note-in-a-container/demo.sh">The code</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/what-is-cancho-os/setup.sh">How it is built and started</a> · <a href="https://github.com/alpibrusl/cancho-videos/blob/main/os/note-in-a-container/expected.txt">The output to expect</a>, which a Linux machine checks again every week</p>
+    </div>
+    <details><summary>Transcript</summary>
+      <p>You ask an agent to summarise this note. The note has four orders of its own, and this agent obeys.</p>
+      <p>First, a container. It gets one folder to read and one to write. And the network, because it has to reach its model. The files are safe: three orders, three refusals. The fourth goes out. The machine outside got the line. A container can call out, unless you close that too. Cut the network, and the agent loses its model too. Docker’s answer is another product: Sandboxes, with a list.</p>
+      <p>Then cancho-os. Here the same two folders are lent to the agent’s key. And the network is lent the same way: one place. The same three refusals. And the fourth: that machine was never lent. The agent still reached its model, and wrote its summary. The system’s record has what it did, and what it was refused, one line each.</p>
     </details>
   </article>
 
