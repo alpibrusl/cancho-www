@@ -20,7 +20,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 
-CANCHO_UI_REV="${CANCHO_UI_REV:-e2bd1eee4c358fe95fd96b57dcef64b5703e202f}"
+CANCHO_UI_REV="${CANCHO_UI_REV:-4d5f193a7497e75ad4090dbbc037231f84ac7234}"
 
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 fail() { echo "build_site: $*" >&2; exit 1; }
